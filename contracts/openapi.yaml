@@ -1,0 +1,67 @@
+openapi: 3.0.3
+info:
+  title: Billing Platform Showcase API
+  version: 0.1.0
+servers:
+  - url: http://localhost:8081
+paths:
+  /healthz:
+    get:
+      summary: Health check
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok
+  /api/v1/quotes/preview:
+    post:
+      summary: Preview a billing quote (mock-backed)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [base_amount_cents, discount_kind]
+              properties:
+                base_amount_cents:
+                  type: integer
+                  format: int64
+                  example: 10000
+                discount_kind:
+                  type: string
+                  enum: [none, percent, amount]
+                  example: percent
+                discount_percent:
+                  type: integer
+                  format: int32
+                  example: 10
+                discount_amount_cents:
+                  type: integer
+                  format: int64
+                  example: 1000
+      responses:
+        '200':
+          description: Quote preview result
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      final_amount_cents:
+                        type: integer
+                        format: int64
+                      pricing_source:
+                        type: string
+                        example: mock
+        '400':
+          description: Validation error

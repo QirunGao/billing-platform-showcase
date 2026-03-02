@@ -1,0 +1,9 @@
+{
+  "server": {
+    "http_addr": ":8081"
+  },
+  "demo": {
+    "use_mock_repo": true,
+    "sample_customer_tier": "standard"
+  }
+}

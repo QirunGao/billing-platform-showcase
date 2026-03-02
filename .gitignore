@@ -1,0 +1,39 @@
+*.iml
+*.ipr
+*.iws
+out/
+
+# JetBrains IDE caches and user files
+.idea/
+
+# VS Code artifacts
+.vscode/
+
+# Go build and test output
+/bin/
+/pkg/
+*.out
+*.test
+*.exe
+*.dll
+*.so
+*.dylib
+*.o
+
+# Go releaser output
+dist/
+
+# Editor temporary files
+*~
+*.swp
+*.tmp
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Copilot instructions
+.github/copilot-instructions.md
+
+# Local development environment files
+scripts/
